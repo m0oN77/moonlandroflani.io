@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MoonLand рофланы — вход</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ЭТАП 1 -->
+    <section id="phase-intro" class="phase scan-bg is-active">
+      <div class="card">
+        <h1>ТЕСТ НА ЕБЛАНА.</h1>
+        <p class="sub">Ответь как знаешь — всё равно тебя пустят дальше. Потом начнётся охота за рофлами.</p>
+
+        <div class="q-block">
+          <label>1. Кто ты?</label>
+          <div class="options">
+            <label><input type="radio" name="q1" checked /> сука я кто</label>
+            <label><input type="radio" name="q1" /> я захар</label>
+            <label><input type="radio" name="q1" /> я это я.</label>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <label>2. Питбай или компьютер?</label>
+          <div class="options">
+            <label><input type="radio" name="q2" checked /> компьютер</label>
+            <label><input type="radio" name="q2" /> питбайк</label>
+            <label><input type="radio" name="q2" /> я трофим.</label>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <label>3. ПОЧЕМУ РОБИН ГУД ГРАБИЛ БОГАТЫХ</label>
+          <div class="options">
+            <label><input type="radio" name="q3" checked /> ПОТОМУШТО С БЕДНЫХ НЕЧЕГО ВЗЯТЬ</label>
+            <label><input type="radio" name="q3" /> ЧТОБ ОТДАТЬ БЕДНЫМ</label>
+            <label><input type="radio" name="q3" /> ЧТОБ ОСТАВИТЬ СЕБЕ</label>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="btn-start-scan">Запустить «проверку»</button>
+          <button type="button" class="btn-ghost" onclick="location.reload()">Сбросить</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭТАП 2 -->
+    <section id="phase-loader" class="phase glitch-bg">
+      <div class="loader-wrap">
+        <h2>Загрузка жести…</h2>
+        <div class="bar"><span></span></div>
+        <pre class="loader-log" id="loader-log"></pre>
+      </div>
+    </section>
+
+    <!-- ЭТАП 3 -->
+    <section id="phase-chaos" class="phase">
+      <div id="chaos-layer"></div>
+      <div class="chaos-center">
+        <strong>ВНИМАНИЕ</strong>
+        <p style="margin: 0.75rem 0 0; color: #887fa0; font-size: 0.95rem">
+          Сейчас будет текстовый хаос без быстрых вспышек. Дыши. Потом ищи отсылки на странице.
+        </p>
+      </div>
+    </section>
+
+    <!-- ЭТАП 4 — охота -->
+    <main id="phase-main" class="phase">
+      <div class="shell">
+        <header class="hub-header">
+          <h1>
+            Moon<span id="hit-letter" class="hit-zone">L</span>and рофланы
+            <span id="hit-pixel" class="pixel-hit"></span>
+          </h1>
+          <p>Локальная охота: найди скрытые «мемы местности». Подсказки — снизу.</p>
+          <div class="counter">Найдено: <span id="found-count">0</span> / 6</div>
+        </header>
+
+        <div class="grid">
+          <article class="tile">
+            <h2>Что это было?</h2>
+            <p>
+              Три экрана назад — просто атмосфера. Здесь уже спокойнее: читай тексты, тычь в странные
+              места, балуйся с клавиатурой.
+            </p>
+          </article>
+          <article class="tile">
+            <h2>Зачем консоль?</h2>
+            <p>
+              Открой инструменты разработчика (F12) и вставь команду
+              <code>memehub()</code> — да, это специальный триггер для охоты.
+            </p>
+          </article>
+        </div>
+
+        <div class="hints">
+          <strong>Подсказки:</strong> одна буква в заголовке странная · крошечный квадрат рядом ·
+          дважды щёлкни по году в подвале · кликни по строке про рофлы · набери слово
+          <strong>мемасик</strong> где угодно · комбо на Гароу <strong>(Q123)</strong> подряд на клавиатуре · в консоли команда
+          <code>memehub()</code>.
+        </div>
+
+        <footer class="hub-foot">
+          © <span id="hit-year" class="year-hit">2026</span> MoonLand —
+          <span id="hit-footer" class="hit-zone">локальные рофлы</span>
+        </footer>
+      </div>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <div id="meme-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+      <div class="modal">
+        <button type="button" class="modal-close" id="meme-modal-close" aria-label="Закрыть">×</button>
+        <h3 id="meme-modal-title"></h3>
+        <p id="meme-modal-body"></p>
+        <span id="meme-modal-tag" class="tag"></span>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
